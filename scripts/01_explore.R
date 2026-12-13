@@ -1,0 +1,10 @@
+library(tidyverse)
+library(janitor)
+library(skimr)
+
+df <- read_csv("data/telco_churn.csv") |> clean_names()
+glimpse(df)
+sum(duplicated(df))
+colSums(is.na(df))
+table(df$churn)
+sum(df$total_charges == " ", na.rm = TRUE)
